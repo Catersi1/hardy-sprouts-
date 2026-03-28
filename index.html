@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hardy Sprouts LLC — Veteran-Owned Technology & Business Solutions | Oklahoma</title>
+  <meta name="description" content="Hardy Sprouts LLC is a veteran-owned technology and business solutions company based in Oklahoma. We build AI-powered software, automation tools, and business intelligence platforms for small and mid-size businesses." />
+  <meta name="keywords" content="veteran owned technology company Oklahoma, AI software development, business automation Oklahoma, SaaS startup veteran, Hardy Sprouts LLC" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:   #0B1F3A; --navy2: #112240; --teal: #00B4D8; --teal2: #0096C7;
+      --gold:   #CCA44A; --white: #F0F4F8; --gray: #8892A4;
+      --card:   #152847; --border: #1E3A5F;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--navy); color: var(--white); line-height: 1.6; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2rem;
+      background: rgba(11,31,58,0.95); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+    .nav-logo-icon { width: 38px; height: 38px; background: var(--teal); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; font-weight: 800; color: var(--navy); }
+    .nav-logo-text { font-size: 1.05rem; font-weight: 700; color: var(--white); }
+    .nav-logo-sub { font-size: 0.68rem; color: var(--teal); letter-spacing: 0.08em; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+    .nav-links a { color: var(--gray); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--teal); }
+    .btn-nav { background: var(--teal); color: var(--navy) !important; padding: 0.5rem 1.25rem; border-radius: 6px; font-weight: 700 !important; font-size: 0.85rem; }
+    .btn-nav:hover { background: var(--teal2); color: #fff !important; }
+    .lang-toggle { background: var(--border); border: none; color: var(--teal); padding: 0.4rem 0.9rem; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: 600; font-family: inherit; }
+
+    .hero { min-height: 100vh; display: flex; align-items: center; padding: 8rem 2rem 5rem; background: linear-gradient(135deg, #0B1F3A 0%, #0d2d52 50%, #0a1e38 100%); position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: -30%; right: -5%; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(0,180,216,0.07) 0%, transparent 70%); }
+    .hero-inner { max-width: 1100px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(0,180,216,0.1); border: 1px solid rgba(0,180,216,0.25); color: var(--teal); padding: 0.4rem 1rem; border-radius: 100px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1.5rem; }
+    .hero h1 { font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 800; line-height: 1.15; margin-bottom: 1.25rem; }
+    .hero h1 span { color: var(--teal); }
+    .hero-desc { font-size: 1.05rem; color: var(--gray); line-height: 1.75; margin-bottom: 2rem; max-width: 500px; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary { background: var(--teal); color: var(--navy); padding: 0.85rem 2rem; border-radius: 8px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: all 0.2s; display: inline-block; }
+    .btn-primary:hover { background: var(--teal2); color: #fff; transform: translateY(-1px); }
+    .btn-outline { border: 1.5px solid var(--border); color: var(--white); padding: 0.85rem 2rem; border-radius: 8px; font-weight: 600; font-size: 0.95rem; text-decoration: none; transition: all 0.2s; display: inline-block; }
+    .btn-outline:hover { border-color: var(--teal); color: var(--teal); }
+    .hero-stats { display: flex; gap: 2rem; margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+    .stat-num { font-size: 1.8rem; font-weight: 800; color: var(--teal); }
+    .stat-label { font-size: 0.78rem; color: var(--gray); text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .hero-visual { position: relative; }
+    .hero-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; position: relative; }
+    .hero-card-header { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1.25rem; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-g { background: #22c55e; } .dot-y { background: var(--gold); } .dot-r { background: #e74c3c; }
+    .card-title { font-size: 0.82rem; font-weight: 600; color: var(--gray); }
+    .metric { margin-bottom: 1rem; }
+    .metric-label { font-size: 0.75rem; color: var(--gray); margin-bottom: 0.3rem; }
+    .metric-bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; margin-bottom: 0.2rem; }
+    .metric-fill { height: 100%; border-radius: 3px; }
+    .metric-val { font-size: 0.78rem; color: var(--teal); text-align: right; }
+    .floating-tag { position: absolute; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 0.5rem 0.9rem; font-size: 0.78rem; font-weight: 600; display: flex; align-items: center; gap: 0.4rem; }
+    .ft-top { top: -1rem; right: -1rem; color: var(--teal); }
+    .ft-bot { bottom: -1rem; left: -1rem; color: var(--gold); }
+    .code-box { margin-top: 1.25rem; padding: 0.9rem 1rem; background: var(--navy); border-radius: 8px; font-size: 0.8rem; color: var(--gray); }
+
+    section { padding: 5rem 2rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label { color: var(--teal); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.6rem; }
+    .section-title { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; margin-bottom: 1rem; }
+    .section-sub { color: var(--gray); font-size: 1rem; max-width: 580px; line-height: 1.7; }
+
+    .about { background: var(--navy2); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; margin-top: 3rem; }
+    .about-text p { color: var(--gray); line-height: 1.8; margin-bottom: 1rem; font-size: 0.95rem; }
+    .vet-badge { display: inline-flex; align-items: center; gap: 0.6rem; background: rgba(204,164,74,0.1); border: 1px solid rgba(204,164,74,0.25); color: var(--gold); padding: 0.55rem 1.1rem; border-radius: 8px; font-size: 0.88rem; font-weight: 600; margin-bottom: 1.5rem; }
+    .values-list { list-style: none; margin-top: 1.25rem; }
+    .values-list li { display: flex; gap: 0.75rem; margin-bottom: 1rem; }
+    .check { color: var(--teal); flex-shrink: 0; margin-top: 0.1rem; }
+    .values-list strong { color: var(--white); display: block; font-size: 0.95rem; }
+    .values-list span { color: var(--gray); font-size: 0.88rem; }
+    .mission-box { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--teal); border-radius: 12px; padding: 2rem; }
+    .mission-box h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.75rem; }
+    .mission-box p { color: var(--gray); line-height: 1.7; font-size: 0.95rem; }
+    .mission-footer { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--gray); }
+    .mission-footer strong { color: var(--teal); }
+
+    .products { background: var(--navy); }
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .product-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; transition: border-color 0.2s, transform 0.2s; }
+    .product-card:hover { border-color: var(--teal); transform: translateY(-4px); }
+    .product-icon { width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 1.25rem; }
+    .icon-teal { background: rgba(0,180,216,0.15); }
+    .icon-gold { background: rgba(204,164,74,0.15); }
+    .icon-purple { background: rgba(139,92,246,0.15); }
+    .product-tag { display: inline-block; background: rgba(0,180,216,0.1); color: var(--teal); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 4px; margin-bottom: 0.75rem; }
+    .product-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .product-card p { color: var(--gray); font-size: 0.92rem; line-height: 1.65; margin-bottom: 1.25rem; }
+    .product-features { list-style: none; }
+    .product-features li { color: var(--gray); font-size: 0.88rem; padding: 0.28rem 0; display: flex; align-items: center; gap: 0.5rem; }
+    .product-features li::before { content: '→'; color: var(--teal); font-weight: 700; }
+    .product-status { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--border); font-size: 0.8rem; font-weight: 600; color: var(--gray); display: flex; align-items: center; gap: 0.5rem; }
+    .sdot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
+    .s-live { background: #22c55e; } .s-beta { background: var(--gold); } .s-dev { background: var(--teal); }
+
+    .services { background: var(--navy2); }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .service-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.75rem; }
+    .service-num { font-size: 2rem; font-weight: 800; color: var(--border); margin-bottom: 0.75rem; }
+    .service-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .service-card p { color: var(--gray); font-size: 0.88rem; line-height: 1.65; }
+
+    .contact { background: var(--navy); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 3rem; align-items: start; }
+    .contact-info p { color: var(--gray); line-height: 1.75; margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .cdetail { display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.9rem; color: var(--gray); font-size: 0.92rem; }
+    .cdetail strong { color: var(--white); display: block; font-size: 0.85rem; }
+    .form-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; }
+    .form-group { margin-bottom: 1.1rem; }
+    .form-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--gray); margin-bottom: 0.4rem; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; background: var(--navy); border: 1px solid var(--border); color: var(--white); padding: 0.7rem 0.9rem; border-radius: 8px; font-family: inherit; font-size: 0.92rem; transition: border-color 0.2s; outline: none; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--teal); }
+    .form-group textarea { height: 100px; resize: vertical; }
+    .form-group select option { background: var(--navy); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .btn-submit { width: 100%; background: var(--teal); color: var(--navy); border: none; padding: 0.9rem; border-radius: 8px; font-weight: 700; font-size: 1rem; cursor: pointer; font-family: inherit; transition: background 0.2s; margin-top: 0.5rem; }
+    .btn-submit:hover { background: var(--teal2); color: #fff; }
+    .form-note { font-size: 0.78rem; color: var(--gray); margin-top: 0.75rem; text-align: center; }
+
+    footer { background: #070F1D; border-top: 1px solid var(--border); padding: 3rem 2rem 2rem; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; }
+    .footer-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem; gap: 2rem; flex-wrap: wrap; }
+    .footer-brand p { color: var(--gray); font-size: 0.88rem; max-width: 280px; margin-top: 0.75rem; line-height: 1.65; }
+    .footer-col h4 { font-size: 0.82rem; font-weight: 700; color: var(--white); margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 0.5rem; }
+    .footer-col a { color: var(--gray); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--teal); }
+    .footer-bottom { padding-top: 1.5rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-bottom p { color: var(--gray); font-size: 0.82rem; }
+    .footer-badges { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .footer-badge { background: rgba(204,164,74,0.1); border: 1px solid rgba(204,164,74,0.22); color: var(--gold); padding: 0.22rem 0.65rem; border-radius: 4px; font-size: 0.72rem; font-weight: 600; }
+
+    @media (max-width: 768px) {
+      .hero-inner, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .nav-links { display: none; }
+      section { padding: 3.5rem 1.25rem; }
+      .hero { padding: 7rem 1.25rem 4rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    /* Lang toggle */
+    .es-only { display: none; }
+    body.es .es-only { display: block; }
+    body.es .en-only { display: none; }
+    body.es span.es-only { display: inline; }
+    body.es span.en-only { display: none; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">HS</div>
+    <div>
+      <div class="nav-logo-text">Hardy Sprouts LLC</div>
+      <div class="nav-logo-sub">Technology &amp; Solutions</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about"><span class="en-only">About</span><span class="es-only">Sobre Nosotros</span></a></li>
+    <li><a href="#products"><span class="en-only">Products</span><span class="es-only">Productos</span></a></li>
+    <li><a href="#services"><span class="en-only">Services</span><span class="es-only">Servicios</span></a></li>
+    <li><a href="#contact"><span class="en-only">Contact</span><span class="es-only">Contacto</span></a></li>
+    <li><a href="#contact" class="btn-nav"><span class="en-only">Get in Touch</span><span class="es-only">Contáctenos</span></a></li>
+  </ul>
+  <button class="lang-toggle" onclick="document.body.classList.toggle('es')">ES / EN</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">⭐ <span class="en-only">Veteran-Owned Small Business · Oklahoma</span><span class="es-only">Empresa de Veterano · Oklahoma</span></div>
+      <h1 class="en-only">Technology Built for<br/><span>Real Business</span> Growth</h1>
+      <h1 class="es-only">Tecnología Construida para<br/><span>Crecimiento Real</span> de Negocios</h1>
+      <p class="hero-desc en-only">Hardy Sprouts LLC develops AI-powered software platforms, business automation tools, and intelligence systems that help small and mid-size businesses operate smarter and scale faster.</p>
+      <p class="hero-desc es-only">Hardy Sprouts LLC desarrolla plataformas de software con IA, herramientas de automatización empresarial y sistemas de inteligencia que ayudan a las pequeñas y medianas empresas a crecer más rápido.</p>
+      <div class="hero-actions">
+        <a href="#products" class="btn-primary en-only">View Our Products</a>
+        <a href="#products" class="btn-primary es-only">Ver Nuestros Productos</a>
+        <a href="#contact" class="btn-outline en-only">Work With Us</a>
+        <a href="#contact" class="btn-outline es-only">Trabajar Con Nosotros</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">2+</div><div class="stat-label en-only">Active Products</div><div class="stat-label es-only">Productos Activos</div></div>
+        <div><div class="stat-num">100%</div><div class="stat-label en-only">Veteran Owned</div><div class="stat-label es-only">Propiedad Veterano</div></div>
+        <div><div class="stat-num">OK</div><div class="stat-label en-only">Based in Oklahoma</div><div class="stat-label es-only">Con sede en Oklahoma</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="floating-tag ft-top">🤖 AI-Powered</div>
+        <div class="hero-card-header">
+          <div class="dot dot-g"></div><div class="dot dot-y"></div><div class="dot dot-r"></div>
+          <span class="card-title">Documind Nexus · Live Dashboard</span>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Documents Processed</div>
+          <div class="metric-bar"><div class="metric-fill" style="width:82%;background:linear-gradient(90deg,#00B4D8,#48cae4)"></div></div>
+          <div class="metric-val">82%</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Automation Coverage</div>
+          <div class="metric-bar"><div class="metric-fill" style="width:67%;background:linear-gradient(90deg,#CCA44A,#f0c060)"></div></div>
+          <div class="metric-val" style="color:var(--gold)">67%</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Lead Pipeline Active</div>
+          <div class="metric-bar"><div class="metric-fill" style="width:91%;background:linear-gradient(90deg,#00B4D8,#48cae4)"></div></div>
+          <div class="metric-val">91%</div>
+        </div>
+        <div class="code-box">
+          <span style="color:#22c55e">✓</span> AI enrichment active &nbsp;·&nbsp;
+          <span style="color:#22c55e">✓</span> 131 leads loaded
+        </div>
+        <div class="floating-tag ft-bot">🎖️ SDVOSB Pursuing</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="section-label en-only">Who We Are</div>
+    <div class="section-label es-only">Quiénes Somos</div>
+    <h2 class="section-title en-only">Veteran-Founded.<br/>Technology-Driven.</h2>
+    <h2 class="section-title es-only">Fundado por un Veterano.<br/>Impulsado por Tecnología.</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="vet-badge">🎖️ <span class="en-only">Service-Disabled Veteran-Owned Small Business (SDVOSB)</span><span class="es-only">Empresa SDVOSB de Veterano</span></div>
+        <p class="en-only">Hardy Sprouts LLC is a veteran-owned technology company headquartered in Shawnee, Oklahoma. We were founded on the belief that small and medium-sized businesses deserve enterprise-grade tools — accessible, practical, and built to solve real problems.</p>
+        <p class="es-only">Hardy Sprouts LLC es una empresa tecnológica de propiedad de un veterano con sede en Shawnee, Oklahoma. Fundada con la creencia de que las PYMES merecen herramientas de nivel empresarial — accesibles, prácticas y construidas para resolver problemas reales.</p>
+        <p class="en-only">Our founder brings military discipline and operational thinking to every product we build — systems that are reliable, efficient, and built for real-world conditions, not just demos.</p>
+        <p class="es-only">Nuestro fundador aporta disciplina militar y pensamiento operacional a cada producto que construimos — sistemas confiables, eficientes y construidos para condiciones del mundo real.</p>
+        <ul class="values-list">
+          <li><span class="check">✓</span><div><strong class="en-only">Mission-first mindset</strong><strong class="es-only">Mentalidad de misión primero</strong><span class="en-only">We build things that work, not just things that look good.</span><span class="es-only">Construimos cosas que funcionan, no solo cosas que se ven bien.</span></div></li>
+          <li><span class="check">✓</span><div><strong class="en-only">Practical AI integration</strong><strong class="es-only">Integración práctica de IA</strong><span class="en-only">AI tools that solve specific business problems — not hype.</span><span class="es-only">Herramientas de IA que resuelven problemas de negocios específicos.</span></div></li>
+          <li><span class="check">✓</span><div><strong class="en-only">Oklahoma-rooted, nationally focused</strong><strong class="es-only">Raíces en Oklahoma, enfoque nacional</strong><span class="en-only">Local accountability, scalable solutions.</span><span class="es-only">Responsabilidad local, soluciones escalables.</span></div></li>
+        </ul>
+      </div>
+      <div>
+        <div class="mission-box">
+          <h3 class="en-only">Our Mission</h3>
+          <h3 class="es-only">Nuestra Misión</h3>
+          <p class="en-only">To empower small businesses and service industries with technology that was previously only available to large enterprises — making AI-powered automation, intelligent lead management, and document processing accessible to every business owner.</p>
+          <p class="es-only">Empoderar a las pequeñas empresas e industrias de servicios con tecnología que anteriormente solo estaba disponible para grandes empresas — haciendo que la automatización con IA sea accesible para cada empresario.</p>
+          <div class="mission-footer">
+            <div>EIN: 92-1091665 &nbsp;·&nbsp; Shawnee, OK 74804</div>
+            <div style="margin-top:0.4rem;"><strong class="en-only">Pursuing SDVOSB Certification · SBA Registered</strong><strong class="es-only">Certificación SDVOSB en Proceso · Registrado en SBA</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="section-inner">
+    <div class="section-label en-only">What We Build</div>
+    <div class="section-label es-only">Lo Que Construimos</div>
+    <h2 class="section-title en-only">Our Products</h2>
+    <h2 class="section-title es-only">Nuestros Productos</h2>
+    <p class="section-sub en-only">Practical software platforms solving real problems for businesses and service providers.</p>
+    <p class="section-sub es-only">Plataformas de software prácticas que resuelven problemas reales para empresas y proveedores de servicios.</p>
+    <div class="products-grid">
+
+      <div class="product-card">
+        <div class="product-icon icon-teal">🧠</div>
+        <div class="product-tag en-only">SaaS · AI Document Platform</div>
+        <div class="product-tag es-only">SaaS · Plataforma IA de Documentos</div>
+        <h3>Documind Nexus</h3>
+        <p class="en-only">An AI-powered document intelligence platform that automates reading, extracting, and processing information from business documents — contracts, reports, forms, and more.</p>
+        <p class="es-only">Una plataforma de inteligencia de documentos con IA que automatiza la lectura, extracción y procesamiento de información de documentos empresariales.</p>
+        <ul class="product-features">
+          <li class="en-only">AI document extraction &amp; classification</li>
+          <li class="es-only">Extracción y clasificación de documentos con IA</li>
+          <li class="en-only">Automated data entry &amp; form processing</li>
+          <li class="es-only">Entrada de datos automatizada</li>
+          <li class="en-only">Multi-format support (PDF, Word, images)</li>
+          <li class="es-only">Soporte multi-formato (PDF, Word, imágenes)</li>
+          <li class="en-only">SaaS — accessible from any device</li>
+          <li class="es-only">SaaS — accesible desde cualquier dispositivo</li>
+        </ul>
+        <div class="product-status"><span class="sdot s-beta"></span><span class="en-only">In Development · SaaS Launch 2026</span><span class="es-only">En Desarrollo · Lanzamiento SaaS 2026</span></div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-icon icon-gold">📡</div>
+        <div class="product-tag en-only">Platform · Lead Intelligence</div>
+        <div class="product-tag es-only">Plataforma · Inteligencia de Leads</div>
+        <h3>Canvas Radar</h3>
+        <p class="en-only">A territory management and lead intelligence platform for field-based businesses. AI-powered discovery, automated enrichment, and a full CRM-style pipeline for commercial leads.</p>
+        <p class="es-only">Una plataforma de gestión de territorios e inteligencia de leads para negocios de campo. Descubrimiento con IA, enriquecimiento automatizado y un pipeline CRM completo.</p>
+        <ul class="product-features">
+          <li class="en-only">AI-powered business discovery (Gemini)</li>
+          <li class="es-only">Descubrimiento de negocios con IA (Gemini)</li>
+          <li class="en-only">Territory mapping &amp; surveyor management</li>
+          <li class="es-only">Mapeo de territorios y gestión de encuestadores</li>
+          <li class="en-only">Lead pipeline &amp; status tracking</li>
+          <li class="es-only">Pipeline de leads y seguimiento de estado</li>
+          <li class="en-only">Automated data enrichment</li>
+          <li class="es-only">Enriquecimiento de datos automatizado</li>
+        </ul>
+        <div class="product-status"><span class="sdot s-live"></span><span class="en-only">Live · Active Client Deployment</span><span class="es-only">En Vivo · Despliegue Activo</span></div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-icon icon-purple">⚙️</div>
+        <div class="product-tag en-only">Services · Custom Development</div>
+        <div class="product-tag es-only">Servicios · Desarrollo Personalizado</div>
+        <h3 class="en-only">Custom Software Solutions</h3>
+        <h3 class="es-only">Soluciones de Software Personalizado</h3>
+        <p class="en-only">Need a specific tool built for your business? We design and develop custom web applications, automation workflows, dashboards, and internal tools tailored to your exact needs.</p>
+        <p class="es-only">¿Necesitas una herramienta específica? Diseñamos y desarrollamos aplicaciones web personalizadas, flujos de automatización, dashboards y herramientas internas.</p>
+        <ul class="product-features">
+          <li class="en-only">Web app &amp; dashboard development</li>
+          <li class="es-only">Desarrollo de aplicaciones web y dashboards</li>
+          <li class="en-only">Business process automation</li>
+          <li class="es-only">Automatización de procesos empresariales</li>
+          <li class="en-only">Database design &amp; API integrations</li>
+          <li class="es-only">Diseño de bases de datos e integraciones API</li>
+          <li class="en-only">Government &amp; veteran contractor focus</li>
+          <li class="es-only">Enfoque en veteranos y contratistas gubernamentales</li>
+        </ul>
+        <div class="product-status"><span class="sdot s-live"></span><span class="en-only">Available Now · Contact for Scope</span><span class="es-only">Disponible Ahora · Contactar</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-inner">
+    <div class="section-label en-only">How We Help</div>
+    <div class="section-label es-only">Cómo Ayudamos</div>
+    <h2 class="section-title en-only">Service Areas</h2>
+    <h2 class="section-title es-only">Áreas de Servicio</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <h3 class="en-only">AI &amp; Automation Consulting</h3>
+        <h3 class="es-only">Consultoría de IA y Automatización</h3>
+        <p class="en-only">We help businesses identify where AI and automation can save time and money, then build or integrate the right tools.</p>
+        <p class="es-only">Ayudamos a las empresas a identificar dónde la IA y la automatización pueden ahorrar tiempo y dinero.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <h3 class="en-only">SaaS Product Development</h3>
+        <h3 class="es-only">Desarrollo de Productos SaaS</h3>
+        <p class="en-only">From idea to deployed product. We design, build, and launch web-based software using modern stacks (React, Supabase, Vercel).</p>
+        <p class="es-only">De la idea al producto. Diseñamos, construimos y lanzamos software web usando stacks modernos.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <h3 class="en-only">Business Intelligence &amp; Dashboards</h3>
+        <h3 class="es-only">Inteligencia de Negocios y Dashboards</h3>
+        <p class="en-only">Custom dashboards and reporting tools that turn your raw data into clear, actionable insights for your specific business metrics.</p>
+        <p class="es-only">Dashboards y herramientas de reportes personalizados que convierten datos en información accionable.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <h3 class="en-only">Government &amp; Veteran Business Tech</h3>
+        <h3 class="es-only">Tecnología para Negocios de Veteranos</h3>
+        <p class="en-only">As an SDVOSB-pursuing company, we understand federal contracting requirements and can help veteran-owned businesses leverage technology for government contracts.</p>
+        <p class="es-only">Como empresa que busca certificación SDVOSB, entendemos los requisitos de contratos federales.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-inner">
+    <div class="section-label en-only">Get In Touch</div>
+    <div class="section-label es-only">Contáctenos</div>
+    <h2 class="section-title en-only">Let's Build Something Together</h2>
+    <h2 class="section-title es-only">Construyamos Algo Juntos</h2>
+    <div class="contact-grid">
+      <div>
+        <p class="en-only">Whether you're interested in our products, need a custom solution, or want to explore a partnership — we'd love to hear from you.</p>
+        <p class="es-only">Ya sea que estés interesado en nuestros productos, necesites una solución personalizada o quieras explorar una asociación.</p>
+        <div class="cdetail"><span>📧</span><div><strong>Email</strong>mizaelpena@hardysprouts.com</div></div>
+        <div class="cdetail"><span>📍</span><div><strong class="en-only">Location</strong><strong class="es-only">Ubicación</strong>Shawnee, Oklahoma 74804</div></div>
+        <div class="cdetail"><span>🏢</span><div><strong>Hardy Sprouts LLC</strong>EIN: 92-1091665</div></div>
+        <div class="cdetail"><span>📘</span><div><strong>Facebook</strong><a href="https://www.facebook.com/profile.php?id=61578711886620" style="color:var(--teal);text-decoration:none;">@HardySproutsLLC</a></div></div>
+        <div style="margin-top:1.75rem;padding:1.25rem;background:var(--card);border:1px solid var(--border);border-radius:10px;font-size:0.88rem;color:var(--gray);line-height:1.7;">
+          <span class="en-only">🎖️ Hardy Sprouts LLC is a <strong style="color:var(--white)">veteran-owned small business</strong> pursuing SDVOSB certification and registered with the SBA. We are committed to supporting other veteran entrepreneurs and small business owners.</span>
+          <span class="es-only">🎖️ Hardy Sprouts LLC es una <strong style="color:var(--white)">pequeña empresa de propiedad de un veterano</strong> que busca la certificación SDVOSB y está registrada en el SBA.</span>
+        </div>
+      </div>
+      <div class="form-card">
+        <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <div class="form-row">
+            <div class="form-group">
+              <label><span class="en-only">First Name</span><span class="es-only">Nombre</span></label>
+              <input type="text" name="first_name" required />
+            </div>
+            <div class="form-group">
+              <label><span class="en-only">Last Name</span><span class="es-only">Apellido</span></label>
+              <input type="text" name="last_name" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" required />
+          </div>
+          <div class="form-group">
+            <label><span class="en-only">Company / Organization</span><span class="es-only">Empresa / Organización</span></label>
+            <input type="text" name="company" />
+          </div>
+          <div class="form-group">
+            <label><span class="en-only">I'm interested in...</span><span class="es-only">Estoy interesado en...</span></label>
+            <select name="interest">
+              <option>Documind Nexus (Document AI)</option>
+              <option>Canvas Radar (Lead Intelligence)</option>
+              <option>Custom Software Development</option>
+              <option>AI &amp; Automation Consulting</option>
+              <option>Government / SDVOSB Contracting</option>
+              <option>Other / General Inquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label><span class="en-only">Message</span><span class="es-only">Mensaje</span></label>
+            <textarea name="message" required></textarea>
+          </div>
+          <button type="submit" class="btn-submit">
+            <span class="en-only">Send Message →</span>
+            <span class="es-only">Enviar Mensaje →</span>
+          </button>
+          <p class="form-note en-only">We typically respond within 1 business day.</p>
+          <p class="form-note es-only">Normalmente respondemos dentro de 1 día hábil.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo" style="display:inline-flex;margin-bottom:0.75rem;">
+          <div class="nav-logo-icon">HS</div>
+          <div><div class="nav-logo-text">Hardy Sprouts LLC</div><div class="nav-logo-sub">Technology &amp; Solutions</div></div>
+        </a>
+        <p class="en-only">Veteran-owned technology company building practical AI-powered software for businesses that want to grow smarter.</p>
+        <p class="es-only">Empresa tecnológica de propiedad de un veterano que construye software práctico con IA.</p>
+      </div>
+      <div class="footer-col">
+        <h4 class="en-only">Products</h4>
+        <h4 class="es-only">Productos</h4>
+        <ul>
+          <li><a href="#products">Documind Nexus</a></li>
+          <li><a href="#products">Canvas Radar</a></li>
+          <li><a href="#services"><span class="en-only">Custom Development</span><span class="es-only">Desarrollo Personalizado</span></a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 class="en-only">Company</h4>
+        <h4 class="es-only">Empresa</h4>
+        <ul>
+          <li><a href="#about"><span class="en-only">About Us</span><span class="es-only">Sobre Nosotros</span></a></li>
+          <li><a href="#contact"><span class="en-only">Contact</span><span class="es-only">Contacto</span></a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61578711886620">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Hardy Sprouts LLC · EIN 92-1091665 · Shawnee, OK · mizaelpena@hardysprouts.com</p>
+      <div class="footer-badges">
+        <span class="footer-badge">🎖️ Veteran-Owned</span>
+        <span class="footer-badge">🏛️ SDVOSB Pursuing</span>
+        <span class="footer-badge">🤖 AI-Powered</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
